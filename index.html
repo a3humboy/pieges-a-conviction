@@ -1035,6 +1035,7 @@
     }
 
     /* ---------- reading book: ONE fixed book, one spread visible at a time, real page-curl turn ---------- */
+    console.log('DIAG: reading-book init start');
     var rbTrack = document.getElementById('rbTrack');
     var rbLeft = document.getElementById('rbLeft');
     var rbRightUnder = document.getElementById('rbRightUnder');
@@ -1052,7 +1053,7 @@
        asides, figures...), never inside one, and the running head is carried onto the new page. */
     function rbPaginate(sourceLeaves){
       if(!sourceLeaves.length) return sourceLeaves;
-      var probePage = document.querySelector('.rb-page-left');
+      var probePage = document.getElementById('rbTurnFront');
       if(!probePage) return sourceLeaves;
       var pageH = probePage.clientHeight, pageW = probePage.clientWidth;
       if(!pageH || !pageW) return sourceLeaves;
@@ -1118,7 +1119,9 @@
     var rbSectionSpreadIndex = {};
     if(rbTrack && rbSource){
       var rbRawLeaves = Array.prototype.slice.call(rbSource.querySelectorAll(':scope > .rb-leaf'));
+      console.log('DIAG: pagination start, raw leaves =', rbRawLeaves.length);
       var rbLeaves = rbPaginate(rbRawLeaves);
+      console.log('DIAG: pagination done, leaves =', rbLeaves.length);
       for(var rbi=0; rbi<rbLeaves.length; rbi+=rbPairStep){
         rbSpreads.push({left: rbLeaves[rbi], right: rbPairStep === 2 ? (rbLeaves[rbi+1] || null) : null});
       }
@@ -1136,6 +1139,7 @@
     }
     var rbTotal = rbSpreads.length;
     var rbLastIndex = -1, rbLastProgress = -1;
+    console.log('DIAG: spreads built, total =', rbTotal);
 
     function rbFitContent(container, leaf){
       if(!leaf || leaf.classList.contains('rb-cover-leaf') || leaf.classList.contains('rb-closing-leaf')) return;
@@ -1295,6 +1299,8 @@
       });
     }
 
+    console.log('DIAG: reached animation setup, reduced =', reduced);
+
     if(reduced){
       drawBackground(0, pageScrollFraction());
       updateRibbon(pageScrollFraction());
@@ -1306,9 +1312,11 @@
     var currentDocScroll = 0;
     var lastActiveTime = performance.now();
     var settled = false;
+    var rbDiagFirstFrame = true;
 
     function frame(now){
       requestAnimationFrame(frame);
+      if(rbDiagFirstFrame){ rbDiagFirstFrame = false; console.log('DIAG: first animation frame ran'); }
       var deltaTime = Math.min(0.1, (now-lastTime)/1000);
       lastTime = now;
       var time = now/1000;
