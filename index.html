@@ -1097,12 +1097,20 @@
             h.textContent = headText;
             tail.appendChild(h);
           }
-          var guard = 0;
-          while(cur.scrollHeight > pageH + 1 && cur.children.length > stickyCount && guard < 40){
-            guard++;
-            var last = cur.children[cur.children.length - 1];
-            tail.insertBefore(last, tail.children[1] || null);
+          /* batch-measure once (all reads, no writes in between) instead of
+             re-measuring scrollHeight after every single child move — that
+             interleaved read/write pattern forces a full layout recalculation
+             on every iteration, which is dramatically slower on some machines. */
+          var curTop = cur.getBoundingClientRect().top;
+          var moveFrom = cur.children.length;
+          for(var ci = stickyCount; ci < cur.children.length; ci++){
+            var childBottom = cur.children[ci].getBoundingClientRect().bottom;
+            if(childBottom - curTop > pageH){ moveFrom = ci; break; }
           }
+          if(moveFrom <= stickyCount) moveFrom = stickyCount + 1;
+          var toMove = [];
+          for(var mi = moveFrom; mi < cur.children.length; mi++){ toMove.push(cur.children[mi]); }
+          toMove.forEach(function(node){ tail.insertBefore(node, tail.children[1] || null); });
           probe.removeChild(cur);
           out.push(cur);
           queue.push(tail);
