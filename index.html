@@ -261,13 +261,11 @@
   .rb-cover-inner .cover-title{ font-family:'Italiana', serif; font-size:clamp(1.4rem,3vw,1.9rem); line-height:1.15; color:var(--white); }
   .rb-cover-inner .cover-author{ font-family:var(--font-mono); font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#c9d0d6; }
   @media (max-width:760px){
-    :root{ --book-w:92vw; --book-h:80vh; }
-    .rb-page, .rb-face{ width:100%; height:50%; }
-    .rb-page-left, .rb-face-back{ top:0; left:0; right:auto; border-radius:6px 6px 0 0; box-shadow:inset 0 -14px 22px -20px rgba(0,0,0,.35); }
-    .rb-page-right, .rb-face-front{ top:50%; bottom:0; left:0; right:auto; border-radius:0 0 6px 6px; box-shadow:inset 0 14px 22px -20px rgba(0,0,0,.35); }
-    .rb-spine{ left:0; top:50%; width:100%; height:10px; transform:translateY(-50%); background:linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.05) 45%, rgba(0,0,0,.05) 55%, rgba(0,0,0,.28)); }
-    .rb-turn{ top:50%; left:0; right:auto; width:100%; height:50%; transform-origin:top center; }
-    .rb-turn .rb-face-back{ transform:rotateX(180deg); }
+    :root{ --book-w:94vw; --book-h:86vh; }
+    .rb-page-left, .rb-page-right{ display:none; }
+    .rb-spine{ display:none; }
+    .rb-turn{ top:0; left:0; right:auto; width:100%; height:100%; }
+    .rb-face-back, .rb-face-front{ width:100%; left:0; right:auto; border-radius:6px; box-shadow:none; }
   }
   @media (prefers-reduced-motion:reduce){
     .rb-turn{ transition:none !important; }
@@ -1113,17 +1111,20 @@
       return out;
     }
 
+    var rbMobileQuery = window.matchMedia('(max-width:760px)');
+    var rbPairStep = rbMobileQuery.matches ? 1 : 2;
+
     var rbSpreads = [];
     var rbSectionSpreadIndex = {};
     if(rbTrack && rbSource){
       var rbRawLeaves = Array.prototype.slice.call(rbSource.querySelectorAll(':scope > .rb-leaf'));
       var rbLeaves = rbPaginate(rbRawLeaves);
-      for(var rbi=0; rbi<rbLeaves.length; rbi+=2){
-        rbSpreads.push({left: rbLeaves[rbi], right: rbLeaves[rbi+1] || null});
+      for(var rbi=0; rbi<rbLeaves.length; rbi+=rbPairStep){
+        rbSpreads.push({left: rbLeaves[rbi], right: rbPairStep === 2 ? (rbLeaves[rbi+1] || null) : null});
       }
       rbLeaves.forEach(function(leaf, i){
         var sec = leaf.getAttribute('data-section');
-        if(sec && !(sec in rbSectionSpreadIndex)) rbSectionSpreadIndex[sec] = Math.floor(i / 2);
+        if(sec && !(sec in rbSectionSpreadIndex)) rbSectionSpreadIndex[sec] = Math.floor(i / rbPairStep);
       });
       var rbTocEl = document.getElementById('toc');
       if(rbTocEl) rbTocEl.style.top = 'calc(1 * ' + rbTurnVh + 'vh)';
@@ -1135,7 +1136,6 @@
     }
     var rbTotal = rbSpreads.length;
     var rbLastIndex = -1, rbLastProgress = -1;
-    var rbMobileQuery = window.matchMedia('(max-width:760px)');
 
     function rbFitContent(container, leaf){
       if(!leaf || leaf.classList.contains('rb-cover-leaf') || leaf.classList.contains('rb-closing-leaf')) return;
@@ -1197,11 +1197,17 @@
       var next = rbSpreads[spreadIndex + 1];
       var isLast = spreadIndex === rbTotal - 1;
       rbEmpty(rbLeft); rbEmpty(rbRightUnder); rbEmpty(rbTurnFront); rbEmpty(rbTurnBack);
-      if(cur.left){ rbLeft.appendChild(cur.left); rbFitContent(rbLeft, cur.left); }
-      if(next && next.right){ rbRightUnder.appendChild(next.right); rbFitContent(rbRightUnder, next.right); }
-      if(cur.right){ rbTurnFront.appendChild(cur.right); rbFitContent(rbTurnFront, cur.right); }
-      if(isLast){ rbTurnBack.appendChild(rbGetClosingCover()); }
-      else if(next && next.left){ rbTurnBack.appendChild(next.left); rbFitContent(rbTurnBack, next.left); }
+      if(rbPairStep === 1){
+        if(cur.left){ rbTurnFront.appendChild(cur.left); rbFitContent(rbTurnFront, cur.left); }
+        if(isLast){ rbTurnBack.appendChild(rbGetClosingCover()); }
+        else if(next && next.left){ rbTurnBack.appendChild(next.left); rbFitContent(rbTurnBack, next.left); }
+      } else {
+        if(cur.left){ rbLeft.appendChild(cur.left); rbFitContent(rbLeft, cur.left); }
+        if(next && next.right){ rbRightUnder.appendChild(next.right); rbFitContent(rbRightUnder, next.right); }
+        if(cur.right){ rbTurnFront.appendChild(cur.right); rbFitContent(rbTurnFront, cur.right); }
+        if(isLast){ rbTurnBack.appendChild(rbGetClosingCover()); }
+        else if(next && next.left){ rbTurnBack.appendChild(next.left); rbFitContent(rbTurnBack, next.left); }
+      }
 
       var newPrimary = [cur.left, cur.right].filter(Boolean);
       rbOpenLeaves.forEach(function(leaf){
@@ -1241,9 +1247,8 @@
 
       if(rbClosedCover && Math.abs(coverP - rbLastCoverP) > 0.001){
         rbLastCoverP = coverP;
-        var coverAxis = rbMobileQuery.matches ? 'X' : 'Y';
-        var coverDeg = coverAxis === 'X' ? 100 * coverP : -110 * coverP;
-        rbClosedCover.style.transform = 'rotate' + coverAxis + '(' + coverDeg + 'deg)';
+        var coverDeg = -110 * coverP;
+        rbClosedCover.style.transform = 'rotateY(' + coverDeg + 'deg)';
         var coverOpen = coverP >= 0.999;
         rbClosedCover.style.visibility = coverOpen ? 'hidden' : 'visible';
         rbClosedCover.style.pointerEvents = coverOpen ? 'none' : 'auto';
@@ -1257,8 +1262,7 @@
       rbLastProgress = turnP;
 
       var deg = -180 * turnP;
-      var axis = rbMobileQuery.matches ? 'X' : 'Y';
-      rbTurn.style.transform = 'rotate' + axis + '(' + deg + 'deg)';
+      rbTurn.style.transform = 'rotateY(' + deg + 'deg)';
       rbTurn.classList.toggle('turning', turnP > 0.02 && turnP < 0.98);
       var pastHalf = turnP > 0.5;
       rbTurnFront.style.visibility = pastHalf ? 'hidden' : 'visible';
@@ -1300,6 +1304,8 @@
 
     var lastTime = performance.now();
     var currentDocScroll = 0;
+    var lastActiveTime = performance.now();
+    var settled = false;
 
     function frame(now){
       requestAnimationFrame(frame);
@@ -1311,9 +1317,19 @@
       var scrollVelocity = Math.abs(targetDocScroll - currentDocScroll);
       currentDocScroll += (targetDocScroll - currentDocScroll) * 0.14;
 
-      drawBackground(time, currentDocScroll);
-      drawParticles(time, deltaTime, scrollVelocity);
-      updateGridDots(currentDocScroll);
+      if(scrollVelocity > 0.0005){ lastActiveTime = now; settled = false; }
+      var idle = (now - lastActiveTime) > 1200;
+
+      if(!idle){
+        drawBackground(time, currentDocScroll);
+        drawParticles(time, deltaTime, scrollVelocity);
+        updateGridDots(currentDocScroll);
+      } else if(!settled){
+        drawBackground(time, currentDocScroll);
+        drawParticles(time, 0, 0);
+        updateGridDots(currentDocScroll);
+        settled = true;
+      }
       updateRibbon(targetDocScroll);
       updateReadingBook();
     }
