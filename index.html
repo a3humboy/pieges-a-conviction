@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pièges à conviction — Portfolio de réflexion</title>
@@ -55,10 +56,12 @@
   }
   #nav .brand{
     display:flex; align-items:center; gap:.5rem;
-    font-family:var(--font-display); font-weight:800; font-size:.82rem;
-    letter-spacing:.04em; text-transform:uppercase; color:var(--black);
-    text-decoration:none; white-space:nowrap;
+    font-family:var(--font-mono); font-weight:600; font-size:.66rem;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--black);
+    text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    max-width:min(58vw, 480px);
   }
+  #nav .brand .icon-puzzle{ flex:none; }
   #nav.theme-dark .brand{color:var(--white);}
   .nav-right{display:flex; align-items:center; gap:1.25rem;}
   .nav-chapter{
@@ -80,6 +83,24 @@
     .nav-chapter{display:none;}
     #nav a.nav-toc span.label{display:none;}
   }
+  .nav-toc-wrap{position:relative;}
+  .nav-dropdown{
+    position:absolute; top:100%; right:0; margin-top:.4rem; min-width:220px;
+    background:var(--navy); border:1px solid rgba(255,255,255,.12); border-radius:8px;
+    padding:.4rem; box-shadow:0 20px 40px rgba(0,0,0,.4);
+    opacity:0; pointer-events:none; transform:translateY(-6px);
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .nav-toc-wrap:hover .nav-dropdown, .nav-toc-wrap:focus-within .nav-dropdown{
+    opacity:1; pointer-events:auto; transform:translateY(0);
+  }
+  .nav-dropdown a{
+    display:block; padding:.55rem .8rem; border-radius:5px; text-decoration:none;
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.04em;
+    color:rgba(255,255,255,.8); transition:background .15s ease, color .15s ease;
+  }
+  .nav-dropdown a:hover, .nav-dropdown a:focus-visible{background:rgba(212,44,46,.18); color:var(--white);}
+  .nav-dropdown a + a{margin-top:.1rem;}
 
   /* ---------- scroll progress ---------- */
   #progress{
@@ -154,25 +175,25 @@
   .rb-turn .rb-face-front{ transform:rotateY(0deg); }
   .rb-turn .rb-face-back{ transform:rotateY(180deg); }
   .rb-closed-cover{
-    position:absolute; inset:0; z-index:20; background:var(--navy); border-radius:6px;
-    transform-origin:left center; overflow:hidden;
+    position:absolute; top:0; right:0; width:50%; height:100%; z-index:20; background:var(--navy);
+    border-radius:0 6px 6px 0; transform-origin:left center; overflow:hidden; backface-visibility:hidden;
   }
   .rb-closed-cover .rb-cover-inner{ height:100%; }
   .rb-leaf{
     display:flex; flex-direction:column; transform-origin:top left;
     color:#141110; font-family:var(--font-serif);
-    padding:clamp(1.4rem,2.8vw,2.1rem) clamp(1.2rem,2.4vw,1.85rem);
+    padding:clamp(1.2rem,2.4vw,1.7rem) clamp(1.2rem,2.4vw,1.85rem);
     box-sizing:border-box;
   }
   .rb-cover-leaf{ height:100%; }
   .rb-head{
     font-family:var(--font-mono); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase;
-    color:var(--red); margin-bottom:1.1rem; flex:none;
+    color:var(--red); margin-bottom:.8rem; flex:none;
   }
-  .rb-leaf p{text-align:justify; hyphens:auto; line-height:1.65; margin:0 0 1em; font-size:.92rem;}
+  .rb-leaf p{text-align:justify; hyphens:auto; line-height:1.65; margin:0 0 .85em; font-size:.92rem;}
   .rb-leaf .leaf-heading{
     text-align:center; font-family:var(--font-serif); font-weight:700;
-    font-size:1.05rem; letter-spacing:.02em; margin:0 0 1.2em; color:#141110; flex:none;
+    font-size:1.05rem; letter-spacing:.02em; margin:0 0 .9em; color:#141110; flex:none;
   }
   /* narrow page column: force single-column layouts for components originally sized for a full-width page */
   .rb-leaf .compare-grid, .rb-leaf .diagram{ grid-template-columns:1fr; margin:1.4rem 0; gap:1rem; }
@@ -187,15 +208,30 @@
   .rb-leaf .tl-label{ position:static; font-size:.78rem; color:#141110; }
   .rb-leaf .tl-dot{ box-shadow:0 0 0 4px #fbf8f2; }
   .rb-leaf .timeline::before{ background:rgba(20,17,16,.2); }
-  .rb-leaf .fiche{ padding:1.1rem 1.1rem 1.3rem; }
+  .rb-leaf .fiche{ margin:.35rem 0 0; padding:.4rem .65rem .5rem; }
+  .rb-leaf .fiche .fiche-head{ margin-bottom:.3rem; font-size:.58rem; }
+  .rb-leaf .fiche dl{ display:grid; grid-template-columns:auto 1fr; gap:.18rem .6rem; align-items:baseline; }
+  .rb-leaf .fiche dt{ margin-top:0; grid-column:1; white-space:nowrap; font-size:.56rem; }
+  .rb-leaf .fiche dt:first-of-type{ margin-top:0; }
+  .rb-leaf .fiche dd{ grid-column:2; margin:0; font-size:.85rem; line-height:1.2; }
+  .rb-leaf .fiche dd.summary{ grid-column:1/-1; font-size:.76rem; line-height:1.25; margin-top:-.05rem; }
   .rb-leaf .callout{ margin:1.4rem 0; padding:1.3rem clamp(1rem,3vw,1.6rem); }
   .rb-leaf .callout p{ font-size:1.05rem; }
   .rb-leaf .pull{ margin:1.4rem 0; padding:1rem 0 1rem 1.2rem; }
   .rb-leaf .pull p{ font-size:1rem; }
   .rb-leaf .checklist{ margin:1rem 0; }
   .rb-leaf .checklist label{ font-size:.88rem; }
-  .rb-leaf .biblio-box{ margin:1rem 0; padding:1.2rem 1.3rem; }
-  .rb-leaf .biblio-box li{ font-size:.82rem; }
+  .rb-leaf .action-plan{ gap:.55rem; margin-top:.7rem; }
+  .rb-leaf .action-plan label{ padding:.55rem .75rem; }
+  .rb-leaf .action-plan .txt{ font-size:.84rem; line-height:1.4; }
+  .rb-leaf .action-plan .ap-title{ font-size:.9rem; margin-bottom:.15rem; }
+  .rb-leaf .ap-indicator{ margin:.3rem 0 0 1.4rem; font-size:.62rem; line-height:1.35; }
+  .rb-leaf .pull{ margin:1rem 0; padding:.7rem 0 .7rem 1rem; }
+  .rb-leaf .pull p{ font-size:1.05rem; line-height:1.3; margin:0 0 .4rem; }
+  .rb-leaf .biblio-box{ margin:1rem 0; padding:.8rem 1rem; }
+  .rb-leaf .biblio-box .bb-head{ margin-bottom:.5rem; font-size:.6rem; }
+  .rb-leaf .biblio-box li{ font-size:.74rem; line-height:1.4; margin-bottom:.45rem; }
+  .rb-leaf .biblio-box li:last-child{ margin-bottom:0; }
   /* ---------- side callout: for the rare page that earns a breather outside the book's edge ----------
      position:fixed doesn't work here — .rb-turn always carries an active CSS transform (even at rest,
      it's rotateY(0deg), not the keyword none), and any active transform makes an element the containing
@@ -224,6 +260,8 @@
     .side-callout .callout p{ font-size:1rem; }
   }
   .rb-cover-leaf{ padding:0; background:var(--navy); }
+  .rb-endpaper{ height:100%; display:flex; align-items:center; justify-content:center; opacity:.18; }
+  .rb-endpaper .icon-puzzle{ width:2.4rem; height:2.4rem; color:var(--white); }
   .rb-closing-leaf{
     height:100%; align-items:center; justify-content:center; text-align:center;
     background:#fbf8f2; position:relative; overflow:hidden;
@@ -238,10 +276,24 @@
     font-family:var(--font-mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
     color:rgba(20,17,16,.5); margin:0; max-width:22ch;
   }
+  .epigraph-page{
+    height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1.1rem; text-align:center; padding:2.4rem; position:relative;
+  }
+  .epigraph-page .icon-puzzle{ width:1.7rem; height:1.7rem; color:var(--red); }
+  .epigraph-quote{
+    font-family:var(--font-serif); font-style:italic; font-weight:700; font-size:1.35rem;
+    line-height:1.5; color:#141110; max-width:26ch; margin:0;
+  }
+  .epigraph-sub{
+    font-family:var(--font-mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase;
+    color:rgba(20,17,16,.5); margin:0;
+  }
   .rb-closing-cover{ background:var(--navy); }
-  .rb-closing-cover .cc-label{
-    font-family:var(--font-display); font-weight:900; letter-spacing:.06em;
-    text-transform:uppercase; font-size:.8rem; color:var(--white); margin-top:6px;
+  .rb-closing-cover .cc-icon{ width:1.6rem; height:1.6rem; color:var(--red); }
+  .rb-closing-cover .cc-thanks{
+    font-family:var(--font-serif); font-size:.92rem; line-height:1.6;
+    color:#dfe4e8; max-width:34ch; margin:14px 0 0;
   }
   .rb-closing-cover .rb-return-link{
     display:inline-block; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em;
@@ -250,21 +302,30 @@
   }
   .rb-closing-cover .rb-return-link:hover, .rb-closing-cover .rb-return-link:focus-visible{ color:var(--white); }
   .rb-cover-inner{
-    height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:14px; text-align:center; padding:24px; position:relative;
+    height:100%; display:flex; flex-direction:column; justify-content:space-between; align-items:center;
+    text-align:center; padding:3.2rem 1.6rem 3rem; position:relative; box-sizing:border-box;
   }
   .rb-cover-inner::before{
     content:""; position:absolute; top:0; right:0; width:0; height:0; border-style:solid;
     border-width:0 40px 40px 0; border-color:transparent var(--red) transparent transparent;
   }
-  .rb-cover-inner .cover-eyebrow{ font-family:var(--font-mono); font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--red); }
-  .rb-cover-inner .cover-title{ font-family:'Italiana', serif; font-size:clamp(1.4rem,3vw,1.9rem); line-height:1.15; color:var(--white); }
-  .rb-cover-inner .cover-author{ font-family:var(--font-mono); font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#c9d0d6; }
+  .rb-cover-inner .cover-top, .rb-cover-inner .cover-bottom{ flex:none; }
+  .rb-cover-inner .cover-middle{ flex:1; display:flex; align-items:center; justify-content:center; }
+  .rb-cover-inner .cover-kicker{
+    font-family:var(--font-mono); font-size:10px; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--red);
+  }
+  .rb-cover-inner .cover-title{
+    font-family:'Italiana', serif; font-size:clamp(2rem,4.2vw,2.9rem); line-height:1.18; color:var(--white);
+  }
+  .rb-cover-inner .cover-rule{ width:36px; height:1px; background:rgba(255,255,255,.35); margin:0 auto .9rem; }
+  .rb-cover-inner .cover-author{ font-family:var(--font-mono); font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:#c9d0d6; }
   @media (max-width:760px){
     :root{ --book-w:94vw; --book-h:86vh; }
     .rb-page-left, .rb-page-right{ display:none; }
     .rb-spine{ display:none; }
     .rb-turn{ top:0; left:0; right:auto; width:100%; height:100%; }
+    .rb-closed-cover{ top:0; left:0; right:auto; width:100%; border-radius:6px; }
     .rb-face-back, .rb-face-front{ width:100%; left:0; right:auto; border-radius:6px; box-shadow:none; }
   }
   @media (prefers-reduced-motion:reduce){
@@ -438,6 +499,62 @@
   @media (max-width:680px){ .diagram{grid-template-columns:1fr;} }
   .diagram .mid{display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.7rem; color:rgba(1,1,1,.6); writing-mode:horizontal-tb;}
   @media (max-width:680px){ .diagram .mid{display:none;} }
+  .diagram-legend{font-family:var(--font-mono); font-size:.72rem; letter-spacing:.03em; color:rgba(1,1,1,.55); margin:.9rem 0 0; text-align:center;}
+  .svg-figure{ margin:1.6rem 0; }
+  .svg-figure svg{ display:block; width:100%; height:auto; }
+  .svg-figure-caption{
+    font-family:var(--font-mono); font-size:.66rem; letter-spacing:.03em; color:rgba(1,1,1,.55);
+    text-align:center; margin:.5rem 0 0; position:relative; z-index:1;
+  }
+  .rb-leaf .svg-figure{ margin:1.1rem 0; }
+  .rb-leaf .svg-figure-caption{ font-size:.62rem; margin-top:.4rem; }
+
+  /* ---------- guide (étape 1 et 2) ---------- */
+  .guide-section{ background:#fbf8f2; padding:6rem 1.5rem 8rem; }
+  .guide-inner{ max-width:760px; margin:0 auto; }
+  .guide-eyebrow{
+    font-family:var(--font-mono); font-size:.68rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--red); text-align:center; margin-bottom:.6rem;
+  }
+  .guide-title{
+    font-family:'Italiana', serif; font-size:clamp(1.8rem,4vw,2.6rem); text-align:center;
+    color:var(--navy); margin:0 0 .8rem;
+  }
+  .guide-lede{
+    font-family:var(--font-serif); font-size:1rem; line-height:1.7; color:rgba(20,17,16,.75);
+    text-align:center; max-width:56ch; margin:0 auto 3.5rem;
+  }
+  .guide-block{ margin:3rem 0; }
+  .guide-block-label{
+    display:flex; align-items:center; gap:.6rem; font-family:var(--font-mono); font-size:.68rem;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--red); margin-bottom:1rem;
+  }
+  .guide-block-label .n{
+    display:flex; align-items:center; justify-content:center; width:1.6rem; height:1.6rem;
+    border-radius:50%; background:var(--navy); color:var(--white); font-size:.7rem; flex:none;
+  }
+  .guide-block h3{
+    font-family:var(--font-serif); font-weight:700; font-size:1.3rem; color:#141110; margin:0 0 .8rem;
+  }
+  .guide-block p{ font-family:var(--font-serif); font-size:.98rem; line-height:1.75; color:#2a2622; margin:0 0 1em; text-align:justify; hyphens:auto; }
+  .guide-table-wrap{ overflow-x:auto; border:1px solid var(--navy); border-radius:8px; }
+  table.guide-table{ width:100%; border-collapse:collapse; font-family:var(--font-serif); font-size:.86rem; }
+  table.guide-table th{
+    background:var(--navy); color:var(--white); font-family:var(--font-mono); font-size:.62rem;
+    letter-spacing:.1em; text-transform:uppercase; text-align:left; padding:.8rem 1rem; font-weight:600;
+  }
+  table.guide-table td{ padding:.9rem 1rem; border-top:1px solid var(--line); vertical-align:top; line-height:1.55; }
+  table.guide-table tr:nth-child(even) td{ background:rgba(15,28,37,.03); }
+  table.guide-table td.gt-num, table.guide-table td.gt-ref{ font-family:var(--font-mono); font-size:.72rem; color:var(--navy); white-space:nowrap; }
+  .guide-return{
+    display:block; text-align:center; margin-top:4rem; font-family:var(--font-mono); font-size:.72rem;
+    letter-spacing:.08em; text-transform:uppercase; color:var(--red); text-decoration:none;
+    border-bottom:1px solid currentColor; padding-bottom:.2em; width:fit-content; margin-left:auto; margin-right:auto;
+  }
+  @media (max-width:640px){
+    table.guide-table{ font-size:.78rem; }
+    table.guide-table th, table.guide-table td{ padding:.6rem .7rem; }
+  }
   .narrator-block{border:1px solid var(--line); border-radius:8px; padding:1.4rem; cursor:pointer; background:var(--white); transition:border-color .2s ease, box-shadow .2s ease;}
   .narrator-block:hover{border-color:var(--red);}
   .narrator-block:focus-visible{outline:2px solid var(--red); outline-offset:2px;}
@@ -530,6 +647,38 @@
   .checklist input:focus-visible + .box{outline:2px solid var(--red); outline-offset:2px;}
   .checklist span.txt{transition:color .2s ease, opacity .2s ease;}
   .checklist input:checked ~ span.txt{color:rgba(1,1,1,.6); text-decoration:line-through;}
+  .action-plan{display:flex; flex-direction:column; gap:1rem; margin-top:1.3rem;}
+  .action-plan li{margin-bottom:0;}
+  .action-plan label{align-items:flex-start; padding:1.1rem 1.2rem; border:1px solid var(--line); border-radius:8px; transition:border-color .2s ease, background .2s ease;}
+  .action-plan label:hover{border-color:var(--red); background:var(--red-tint);}
+  .action-plan .txt{font-size:.92rem; line-height:1.55;}
+  .action-plan .ap-title{display:flex; align-items:center; gap:.4rem; font-family:var(--font-display); font-weight:800; font-size:.98rem; margin-bottom:.3rem; color:#141110;}
+  .action-plan .ap-icon{flex:none; width:1rem; height:1rem; color:var(--red);}
+  .ap-indicator{
+    font-family:var(--font-mono); font-size:.7rem; letter-spacing:.02em; font-style:normal;
+    color:rgba(1,1,1,.55); margin:.6rem 0 0 2rem;
+  }
+  .idee-directrice{
+    margin:1.5rem 0 0; padding:1.2rem 1.4rem; border-left:3px solid var(--red); background:var(--red-tint);
+  }
+  .idee-directrice .id-label{
+    font-family:var(--font-mono); font-size:.64rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--red); margin:0 0 .5rem;
+  }
+  .idee-directrice .id-text{
+    font-family:var(--font-serif); font-weight:700; font-style:italic; font-size:1.02rem; line-height:1.55;
+    color:#141110; margin:0;
+  }
+  .sub-arg{ display:flex; gap:.9rem; align-items:flex-start; }
+  .sub-arg .sa-num{
+    flex:none; font-family:var(--font-mono); font-size:.82rem; font-weight:700; color:var(--red);
+    width:1.6rem; padding-top:.2rem;
+  }
+  .sub-arg .sa-title{
+    font-family:var(--font-display); font-weight:800; font-size:1rem; margin:0 0 .35rem; color:#141110;
+  }
+  .sub-arg .sa-body p{ margin:0; }
+  .sub-arg .sa-body .pull{ margin-top:1.2rem; }
 
   /* ---------- citation box ---------- */
   .biblio-box{
@@ -624,10 +773,21 @@
 <div id="cursor-dot"></div>
 
 <nav id="nav" class="theme-dark" aria-label="Navigation">
-  <a class="brand" href="#hero"><svg class="icon-puzzle"><use href="#puzzle"/></svg> Roman · Pièges à conviction</a>
+  <a class="brand" href="#hero"><svg class="icon-puzzle"><use href="#puzzle"/></svg> Portfolio de réflexion éthique — FRA4U — 12e année — Alex Hum</a>
   <div class="nav-right">
     <span class="nav-chapter" id="navChapter" aria-live="polite"></span>
-    <a class="nav-toc" href="#toc"><span class="n">☰</span><span class="label">Table des matières</span></a>
+    <div class="nav-toc-wrap">
+      <a class="nav-toc" href="#toc"><span class="n">☰</span><span class="label">Table des matières</span></a>
+      <div class="nav-dropdown">
+        <a href="#toc">Table des matières</a>
+        <a href="#s1">01 · Introduction</a>
+        <a href="#s2">02 · Le miroir</a>
+        <a href="#s3">03 · Le pont</a>
+        <a href="#s4">04 · L'avenir</a>
+        <a href="#s5">05 · Réflexion</a>
+        <a href="#guide">Guide (Étape 1 et 2)</a>
+      </div>
+    </div>
   </div>
 </nav>
 
@@ -668,9 +828,16 @@
       </div>
       <div class="rb-closed-cover" id="rbClosedCover" aria-hidden="true">
         <div class="rb-cover-inner">
-          <div class="cover-eyebrow">Roman policier</div>
-          <div class="cover-title">Pièges à<br>conviction</div>
-          <div class="cover-author">Liliane Avram</div>
+          <div class="cover-top">
+            <div class="cover-kicker">Roman policier</div>
+          </div>
+          <div class="cover-middle">
+            <div class="cover-title">Pièges à<br>conviction</div>
+          </div>
+          <div class="cover-bottom">
+            <div class="cover-rule"></div>
+            <div class="cover-author">Liliane Avram</div>
+          </div>
         </div>
       </div>
     </div>
@@ -678,13 +845,11 @@
 </div>
 
 <div id="rbSource" style="display:none">
-  <!-- spread 0: cover | table des matières -->
+  <!-- spread 0 left: inside of the front cover (blank endpaper) | right: table des matières.
+       the cover's own text lives ONLY in #rbClosedCover now — this leaf must stay text-free,
+       see Part B.6 duplicate-cover-text fix. -->
   <div class="rb-leaf rb-cover-leaf">
-    <div class="rb-cover-inner">
-      <div class="cover-eyebrow">Roman policier</div>
-      <div class="cover-title">Pièges à<br>conviction</div>
-      <div class="cover-author">Liliane Avram</div>
-    </div>
+    <div class="rb-endpaper" aria-hidden="true"><svg class="icon-puzzle"><use href="#puzzle"/></svg></div>
   </div>
   <div class="rb-leaf">
     <div class="toc-kicker">Pièges à conviction</div>
@@ -735,31 +900,82 @@
     <div class="rb-head">02 · Le miroir</div>
     <h2 class="leaf-heading">Le miroir du roman</h2>
     <p>Ma grande question de vie, inspirée par <em>Pièges à conviction</em> de Liliane Avram, est la suivante : sommes-nous vraiment libres de nos choix, ou sommes-nous façonnés par notre passé et notre entourage ?</p>
-    <p>Cette question trouve tout son sens dans le contraste entre les deux frères Lafargue, Paul et Léo. Élevés par les mêmes parents aimants, dans le même environnement, les deux frères ont pourtant emprunté des chemins diamétralement opposés. Paul est devenu un professeur d'histoire respecté, un père de famille équilibré. Léo, lui, est devenu un criminel violent, capable de manipuler et de tuer sans remords. Le roman le précise directement :</p>
-    <figure class="pull">
-      <p>« Élevés de la même façon par des parents aimants, dans le même environnement, nourris du même lait maternel, Paul s'était souvent interrogé sur le comportement de son aîné pour en arriver à la conclusion qu'ils n'étaient pas de la même planète »</p>
-      <cite>— Avram, p. 15</cite>
-    </figure>
+    <div class="idee-directrice">
+      <p class="id-label">Idée directrice</p>
+      <p class="id-text">Ce roman répond à ma grande question par une tension plutôt que par une réponse simple : nos origines nous marquent, mais elles ne nous déterminent pas entièrement.</p>
+    </div>
   </div>
   <div class="rb-leaf">
     <div class="rb-head">02 · Le miroir</div>
-    <p>Cette citation appuie directement ma grande question. Si deux personnes issues du même foyer peuvent devenir des adultes aussi différents, cela suggère que nos choix ne dépendent pas uniquement de notre passé ou de notre entourage. Il y a autre chose, une part de nous qui échappe à l'explication simple par l'environnement.</p>
+    <div class="sub-arg">
+      <span class="sa-num">01</span>
+      <div class="sa-body">
+        <h4 class="sa-title">Mêmes origines, chemins opposés</h4>
+        <p>Cette question trouve tout son sens dans le contraste entre les deux frères Lafargue, Paul et Léo. Élevés par les mêmes parents aimants, dans le même environnement, les deux frères ont pourtant emprunté des chemins diamétralement opposés. Paul est devenu un professeur d'histoire respecté, un père de famille équilibré. Léo, lui, est devenu un criminel violent, capable de manipuler et de tuer sans remords. Le roman le précise directement :</p>
+        <figure class="pull">
+          <p>« Élevés de la même façon par des parents aimants, dans le même environnement, nourris du même lait maternel, Paul s'était souvent interrogé sur le comportement de son aîné pour en arriver à la conclusion qu'ils n'étaient pas de la même planète »</p>
+          <cite>— Avram, p. 15</cite>
+        </figure>
+      </div>
+    </div>
   </div>
   <div class="rb-leaf">
     <div class="rb-head">02 · Le miroir</div>
-    <p>Pourtant, le roman refuse de trancher la question de façon trop simple. Même après tout ce que Léo a fait, même après sa mort, Paul ne parvient pas à réduire son frère à un simple monstre. Bien après les meurtres, alors que Léo vient de mourir et que Paul ne risque plus rien, le roman montre à quel point leur lien reste compliqué :</p>
-    <figure class="pull">
-      <p>« Son frère était mort, un mauvais frère, voyou et assassin, mais frère tout de même »</p>
-      <cite>— Avram, p. 37</cite>
-    </figure>
+    <div class="sub-arg">
+      <span class="sa-num">02</span>
+      <div class="sa-body">
+        <h4 class="sa-title">Ce que révèle ce contraste</h4>
+        <p>Cette citation appuie directement ma grande question. Si deux personnes issues du même foyer peuvent devenir des adultes aussi différents, cela suggère que nos choix ne dépendent pas uniquement de notre passé ou de notre entourage. Il y a autre chose, une part de nous qui échappe à l'explication simple par l'environnement.</p>
+      </div>
+    </div>
   </div>
   <div class="rb-leaf">
     <div class="rb-head">02 · Le miroir</div>
-    <p>Cette deuxième citation, beaucoup plus tardive dans le roman, m'a semblé plus riche que la première pour appuyer mon analyse. Elle montre que Paul, même après tout, ressent encore une tristesse et un attachement envers son frère. Cela complique une réponse trop simple à ma grande question : ce n'est pas seulement une histoire de nature contre culture, où l'un des deux frères serait « bon » et l'autre « mauvais » de façon définitive. Le lien fraternel, lui, persiste malgré tout, ce qui montre que les liens qui nous façonnent ne s'effacent pas facilement, même quand une personne devient quelqu'un que l'on ne reconnaît plus.</p>
+    <div class="sub-arg">
+      <span class="sa-num">03</span>
+      <div class="sa-body">
+        <h4 class="sa-title">Le lien qui persiste</h4>
+        <p>Pourtant, le roman refuse de trancher la question de façon trop simple. Même après tout ce que Léo a fait, même après sa mort, Paul ne parvient pas à réduire son frère à un simple monstre. Bien après les meurtres, alors que Léo vient de mourir et que Paul ne risque plus rien, le roman montre à quel point leur lien reste compliqué :</p>
+        <figure class="pull">
+          <p>« Son frère était mort, un mauvais frère, voyou et assassin, mais frère tout de même »</p>
+          <cite>— Avram, p. 37</cite>
+        </figure>
+      </div>
+    </div>
   </div>
   <div class="rb-leaf">
+    <div class="rb-head">02 · Le miroir</div>
+    <div class="sub-arg">
+      <span class="sa-num">04</span>
+      <div class="sa-body">
+        <h4 class="sa-title">Une tension, pas une réponse simple</h4>
+        <p>Cette deuxième citation, beaucoup plus tardive dans le roman, m'a semblé plus riche que la première pour appuyer mon analyse. Elle montre que Paul, même après tout, ressent encore une tristesse et un attachement envers son frère. Cela complique une réponse trop simple à ma grande question : ce n'est pas seulement une histoire de nature contre culture, où l'un des deux frères serait « bon » et l'autre « mauvais » de façon définitive. Le lien fraternel, lui, persiste malgré tout, ce qui montre que les liens qui nous façonnent ne s'effacent pas facilement, même quand une personne devient quelqu'un que l'on ne reconnaît plus.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rb-leaf" data-gate="reveal">
     <div class="rb-head">02 · Le miroir</div>
     <p>En fin de compte, l'histoire de Paul et Léo ne me donne pas une réponse claire à ma grande question, mais elle me pousse à la nuancer. Nous sommes probablement façonnés par notre passé et notre entourage, mais pas de façon automatique : deux personnes vivant exactement les mêmes circonstances peuvent réagir très différemment. En même temps, ce passé commun laisse toujours une trace, un lien qui ne disparaît jamais complètement, même quand les chemins de deux personnes s'éloignent autant que ceux de Paul et Léo. Reste à comprendre comment un roman peut nous laisser voir cette part-là.</p>
+    <div class="svg-figure">
+      <svg width="100%" viewBox="0 0 600 220">
+        <circle cx="300" cy="40" r="10" fill="#2C2C2A"/>
+        <text x="300" y="20" text-anchor="middle" font-size="11" fill="#5F5E5A">même famille</text>
+        <path d="M300 50 Q220 110 150 160" fill="none" stroke="#0F6E56" stroke-width="2" marker-end="url(#a1)"/>
+        <path d="M300 50 Q380 110 450 160" fill="none" stroke="#A32D2D" stroke-width="2" marker-end="url(#a2)"/>
+        <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="2"/></marker>
+        <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="2"/></marker>
+        </defs>
+        <circle cx="150" cy="175" r="24" fill="#0F6E56"/>
+        <circle cx="450" cy="175" r="24" fill="#A32D2D"/>
+        <text x="150" y="215" text-anchor="middle" font-size="14" font-weight="700">Paul</text>
+        <text x="450" y="215" text-anchor="middle" font-size="14" font-weight="700">Léo</text>
+      </svg>
+      <p class="svg-figure-caption">Même point de départ, deux trajectoires.</p>
+    </div>
+  </div>
+  <div class="rb-leaf">
+    <div class="rb-head">02 · Le miroir</div>
     <div class="compare-grid">
       <div class="flip-card">
         <button type="button" aria-pressed="false" aria-label="Retourner la fiche de Paul Lafargue">
@@ -804,29 +1020,29 @@
   <div class="rb-leaf" data-section="s3">
     <div class="rb-head">03 · Le pont</div>
     <h2 class="leaf-heading">Le pont avec la classe</h2>
-    <p>Cet été, l'activité que j'ai préférée dans mon cours de français portait sur la focalisation, soit la différence entre un narrateur omniscient et un narrateur à focalisation interne. Cette leçon m'a directement aidée à mieux comprendre la structure de <em>Pièges à conviction</em>.</p>
+    <p>Cet été, l'activité que j'ai préférée dans mon cours de français portait sur la focalisation, soit la différence entre un narrateur omniscient et un narrateur à focalisation interne. Cette leçon a transformé ma lecture de <em>Pièges à conviction</em>, en m'aidant à mieux en comprendre la structure.</p>
   </div>
   <div class="rb-leaf">
     <div class="rb-head">03 · Le pont</div>
     <p>Liliane Avram utilise un narrateur omniscient tout au long du roman. Grâce à ce choix, le lecteur a accès simultanément aux pensées de plusieurs personnages qui ne se croisent pas physiquement : on suit Marnier dans son enquête en Poitou, mais on connaît aussi, presque en même temps, les pensées intimes de Paul Lafargue, seul dans sa chambre d'hôtel, hanté par les souvenirs de son frère. Si le roman avait plutôt utilisé une focalisation interne, limitée à un seul personnage, comme Marnier par exemple, le lecteur n'aurait jamais pu connaître les véritables tourments intérieurs de Paul, ni comprendre aussi tôt la complexité de sa relation avec Léo.</p>
-    <div class="diagram">
-      <button type="button" class="narrator-block" aria-expanded="false" data-detail="d1">
-        <div class="nb-head">
-          <div class="nb-title">Narrateur omniscient</div>
-          <span class="chevron">+</span>
-        </div>
-        <div class="nodes"><span class="node">M</span><span class="node">P</span><span class="node">L</span></div>
-        <div class="nb-detail" id="d1">Accès simultané aux pensées de Marnier <em>et</em> de Paul, même quand ils ne se croisent pas physiquement — dont les tourments intérieurs de Paul, seul dans sa chambre d'hôtel.</div>
-      </button>
-      <div class="mid">≠</div>
-      <button type="button" class="narrator-block one" aria-expanded="false" data-detail="d2">
-        <div class="nb-head">
-          <div class="nb-title">Focalisation interne</div>
-          <span class="chevron">+</span>
-        </div>
-        <div class="nodes"><span class="node">M</span><span class="node">·</span><span class="node">·</span></div>
-        <div class="nb-detail" id="d2">Limitée à un seul personnage, comme Marnier : le lecteur n'aurait jamais pu connaître les véritables tourments intérieurs de Paul, ni comprendre aussi tôt sa relation avec Léo.</div>
-      </button>
+    <div class="svg-figure">
+      <svg width="100%" viewBox="0 0 600 200">
+        <ellipse cx="150" cy="35" rx="20" ry="12" fill="none" stroke="#0F6E56" stroke-width="2"/>
+        <circle cx="150" cy="35" r="5" fill="#0F6E56"/>
+        <line x1="140" y1="45" x2="90" y2="110" stroke="#0F6E56" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="150" y1="47" x2="150" y2="110" stroke="#0F6E56" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="160" y1="45" x2="210" y2="110" stroke="#0F6E56" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="90" cy="125" r="16" fill="#0F6E56"/>
+        <circle cx="150" cy="125" r="16" fill="#0F6E56"/>
+        <circle cx="210" cy="125" r="16" fill="#0F6E56"/>
+        <text x="150" y="165" text-anchor="middle" font-size="13" font-weight="700">Omniscient</text>
+        <ellipse cx="450" cy="35" rx="20" ry="12" fill="none" stroke="#A32D2D" stroke-width="2"/>
+        <circle cx="450" cy="35" r="5" fill="#A32D2D"/>
+        <line x1="450" y1="47" x2="450" y2="110" stroke="#A32D2D" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="450" cy="125" r="16" fill="#A32D2D"/>
+        <text x="450" y="165" text-anchor="middle" font-size="13" font-weight="700">Interne</text>
+      </svg>
+      <p class="svg-figure-caption">Un narrateur, plusieurs esprits accessibles à la fois.</p>
     </div>
   </div>
   <div class="rb-leaf">
@@ -846,15 +1062,36 @@
   </div>
   <div class="rb-leaf">
     <div class="rb-head">04 · L'avenir</div>
-    <p>Sur le plan scientifique, le débat entre nature et culture (« nature versus nurture ») reste actif dans la recherche moderne. Selon une analyse récente publiée dans la <em>Palgrave Encyclopedia of Theoretical and Philosophical Psychology</em>, la plupart des psychologues considèrent aujourd'hui que le développement de tout trait psychologique implique une contribution combinée de la génétique et de l'environnement, plutôt qu'une seule de ces deux forces agissant seule (Honeycutt). Cette conclusion scientifique rejoint étrangement l'histoire des frères Lafargue : Paul et Léo partagent la même génétique familiale et le même environnement, mais deviennent des adultes complètement différents.</p>
+    <div class="sub-arg">
+      <span class="sa-num">01</span>
+      <div class="sa-body">
+        <h4 class="sa-title">Un débat toujours actif</h4>
+        <p>Sur le plan scientifique, le débat entre nature et culture (« nature versus nurture ») reste actif dans la recherche moderne. Selon une analyse récente publiée dans la <em>Palgrave Encyclopedia of Theoretical and Philosophical Psychology</em>, le consensus scientifique actuel rejette l'idée qu'un seul facteur, génétique ou environnemental, puisse à lui seul expliquer le développement d'un trait psychologique (Honeycutt). Cet article reste toutefois une synthèse théorique du débat et non une étude empirique originale, ce qui signifie qu'il ne peut pas, à lui seul, mesurer la part exacte de chaque facteur dans un cas précis comme celui de Léo. Cette conclusion rejoint étrangement l'histoire des frères Lafargue : Paul et Léo partagent la même génétique familiale et le même environnement, mais deviennent des adultes complètement différents.</p>
+      </div>
+    </div>
   </div>
   <div class="rb-leaf">
     <div class="rb-head">04 · L'avenir</div>
-    <p>Une étude plus récente confirme cette idée avec des méthodes encore plus précises. Des chercheurs du King's College de Londres ont utilisé des données génomiques pour distinguer les effets réels de la génétique de ceux de l'environnement familial, plutôt que de simplement les supposer (McAdams et al.). Leurs travaux montrent que même dans une même famille, les effets génétiques et environnementaux s'entremêlent de façon complexe, exactement comme le suggère le contraste entre Paul et Léo.</p>
+    <div class="sub-arg">
+      <span class="sa-num">02</span>
+      <div class="sa-body">
+        <h4 class="sa-title">La preuve par les données génomiques</h4>
+        <p>Une étude plus récente confirme cette idée avec des méthodes encore plus précises. Des chercheurs du King's College de Londres ont combiné des données génomiques à des méthodes familiales pour distinguer les effets réels de la génétique de ceux de l'environnement (McAdams et al.). Dans une étude citée par cette analyse, les effets génétiques indirects des parents expliquaient à eux seuls 14 % de la variance des symptômes dépressifs chez des enfants de 8 ans, contre 19 % pour les effets génétiques directs de l'enfant — la preuve que la génétique familiale et l'environnement s'entremêlent de façon mesurable, exactement comme le suggère le contraste entre Paul et Léo. Cette étude porte spécifiquement sur les symptômes dépressifs chez de jeunes enfants, ce qui signifie qu'elle ne peut pas encore expliquer un résultat aussi différent que la violence criminelle de Léo à l'âge adulte.</p>
+      </div>
+    </div>
   </div>
   <div class="rb-leaf">
     <div class="rb-head">04 · L'avenir</div>
-    <p>Une étude de l'Université Northwestern ajoute une nuance intéressante à cette discussion : certaines personnes sont plus sensibles que d'autres à leur environnement, à cause de différences dans la structure de leur cerveau (Harris). Autrement dit, deux personnes exposées aux mêmes circonstances familiales ne les vivent pas nécessairement de la même façon intérieurement, ce qui pourrait expliquer, en partie, pourquoi Paul et Léo ont réagi si différemment à une enfance pourtant semblable.</p>
+    <div class="sub-arg">
+      <span class="sa-num">03</span>
+      <div class="sa-body">
+        <h4 class="sa-title">Une sensibilité qui varie</h4>
+        <p>Une étude de l'Université Northwestern, menée auprès de plus de 11 800 jeunes répartis dans 21 sites de recherche aux États-Unis, ajoute une nuance intéressante à cette discussion : certaines personnes sont plus sensibles que d'autres à leur environnement, à cause de différences dans la structure de leur cerveau — notamment la taille de l'hippocampe gauche (Harris). Cette étude porte sur la sensibilité environnementale liée au risque de dépression, ce qui signifie qu'elle ne peut pas encore expliquer pourquoi une telle sensibilité mènerait, dans un cas comme celui de Léo, à la violence plutôt qu'à un autre résultat. Autrement dit, deux personnes exposées aux mêmes circonstances familiales ne les vivent pas nécessairement de la même façon intérieurement, ce qui pourrait expliquer, en partie, pourquoi Paul et Léo ont réagi si différemment à une enfance pourtant semblable.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rb-leaf">
+    <div class="rb-head">04 · L'avenir</div>
     <div class="timeline is-visible">
       <div class="tl-node below"><div class="tl-dot"></div><div class="tl-label">McAdams et al., 2023 — données génomiques, King's College</div></div>
       <div class="tl-node above"><div class="tl-dot"></div><div class="tl-label">Harris, 2024 — sensibilité individuelle à l'environnement, Northwestern</div></div>
@@ -863,7 +1100,17 @@
   </div>
   <div class="rb-leaf">
     <div class="rb-head">04 · L'avenir</div>
-    <p>Cette réflexion résonne aussi avec ma propre vie. Je ne sais pas encore exactement ce que l'avenir me réserve, ni même dans quel domaine je vais finir par m'épanouir. Mais plus j'y pense, plus je me demande si la vie est vraiment une question de choix personnels, ou de circonstances — ou si cette façon même de poser la question est trop simple. Comme Paul et Léo, deux personnes peuvent vivre des circonstances similaires et prendre des chemins complètement différents. Reste à savoir ce que cela dit, au fond, de la liberté qu'on croit avoir.</p>
+    <div class="sub-arg">
+      <span class="sa-num">04</span>
+      <div class="sa-body">
+        <h4 class="sa-title">Les limites de cette nuance</h4>
+        <p>Cette idée que « les deux facteurs comptent, sans que ni l'un ni l'autre ne détermine tout » n'est cependant pas une règle absolue. Il existe des cas documentés où un seul facteur domine presque entièrement : la maladie de Huntington, par exemple, est causée par un seul gène et se manifeste chez la quasi-totalité des personnes qui le portent, peu importe leur environnement. À l'inverse, les études sur les orphelins roumains adoptés après 1989 montrent qu'une privation environnementale extrême dans la petite enfance peut laisser des séquelles développementales profondes, même chez des enfants sans prédisposition génétique connue. L'histoire de Paul et Léo se situe donc quelque part entre ces deux extrêmes, et non à leur place.</p>
+      </div>
+    </div>
+  </div>
+  <div class="rb-leaf">
+    <div class="rb-head">04 · L'avenir</div>
+    <p>Cette réflexion résonne aussi avec ma propre vie. Je ne sais pas encore exactement ce que l'avenir me réserve, ni même dans quel domaine je vais finir par m'épanouir. Ce que ce projet m'a surtout appris, c'est à me méfier des réponses toutes faites : les cas extrêmes mentionnés plus haut, comme une maladie purement génétique ou une privation environnementale sévère, montrent qu'aucune règle unique ne s'applique à toutes les situations. Reste à savoir, pour ma propre vie, où se situe l'équilibre entre ce qui me façonne et ce qui reste vraiment mon choix.</p>
   </div>
 
   <!-- section 5 -->
@@ -878,11 +1125,21 @@
   </div>
   <div class="rb-leaf">
     <div class="rb-head">05 · Réflexion</div>
+    <h3 class="leaf-heading" style="font-size:.92rem;margin-bottom:.6em;">Plan d'action pour mes futurs apprentissages</h3>
     <p>Sur le plan de mon objectif SMART, améliorer ma confiance à l'oral, ce projet m'a rappelé l'importance de bien connaître mon sujet avant de le présenter. Plus je comprenais mon roman et ma grande question en profondeur, plus je me sentais capable d'en parler naturellement, sans avoir besoin de m'accrocher à des notes écrites.</p>
-    <h3 class="leaf-heading" style="font-size:.92rem;">Plan d'action pour mes futurs apprentissages</h3>
-    <ul class="checklist">
-      <li><label><input type="checkbox"><span class="box"></span><span class="txt">Pratiquer mes présentations orales à voix haute avant chaque évaluation importante, plutôt que de me contenter de relire mon texte silencieusement.</span></label></li>
-      <li><label><input type="checkbox"><span class="box"></span><span class="txt">M'assurer de bien comprendre mon sujet dans son ensemble avant chaque présentation, plutôt que de me fier uniquement à des notes, pour pouvoir en parler avec plus de naturel et de confiance.</span></label></li>
+  </div>
+  <div class="rb-leaf">
+    <div class="rb-head">05 · Réflexion</div>
+    <h3 class="leaf-heading" style="font-size:.92rem;margin-bottom:.6em;">Plan d'action pour mes futurs apprentissages</h3>
+    <ul class="checklist action-plan">
+      <li>
+        <label><input type="checkbox"><span class="box"></span><span class="txt"><span class="ap-title"><svg class="ap-icon" aria-hidden="true"><use href="#puzzle"/></svg>Pratiquer à voix haute.</span>Pratiquer mes présentations orales à voix haute avant chaque évaluation importante, plutôt que de me contenter de relire mon texte silencieusement.</span></label>
+        <p class="ap-indicator">Indicateur : je pratiquerai mon discours à voix haute au moins deux fois avant chaque évaluation majeure.</p>
+      </li>
+      <li>
+        <label><input type="checkbox"><span class="box"></span><span class="txt"><span class="ap-title"><svg class="ap-icon" aria-hidden="true"><use href="#puzzle"/></svg>Maîtriser le sujet.</span>M'assurer de bien comprendre mon sujet dans son ensemble avant chaque présentation, plutôt que de me fier uniquement à des notes, pour pouvoir en parler avec plus de naturel et de confiance.</span></label>
+        <p class="ap-indicator">Indicateur : je pourrai expliquer mon sujet sans consulter mes notes avant de présenter.</p>
+      </li>
     </ul>
   </div>
   <div class="rb-leaf">
@@ -909,6 +1166,114 @@
 </div>
 
 </main>
+
+<section id="guide" class="guide-section" aria-label="Guide de recherche, Étape 1 et 2">
+  <div class="guide-inner">
+    <div class="guide-eyebrow">Document de planification</div>
+    <h2 class="guide-title">Guide — Étape 1 et 2</h2>
+    <p class="guide-lede">Ce document retrace le processus de recherche derrière le portfolio : le choix du roman et du format, les preuves textuelles retenues, et l'origine de chaque paraphrase et de chaque source utilisée dans l'analyse.</p>
+
+    <div class="guide-block">
+      <div class="guide-block-label"><span class="n">◆</span>Repères du roman</div>
+      <h3>Lieux clés de l'intrigue</h3>
+      <div class="timeline is-visible">
+        <div class="tl-node below"><div class="tl-dot"></div><div class="tl-label">Paris — Marnier, commandant de police</div></div>
+        <div class="tl-node above"><div class="tl-dot"></div><div class="tl-label">Poitou — vacances de Marnier et évasion de Léo Lafargue</div></div>
+        <div class="tl-node below"><div class="tl-dot"></div><div class="tl-label">Poitou — série de meurtres attribués à Lafargue</div></div>
+        <div class="tl-node above"><div class="tl-dot"></div><div class="tl-label">Chambre d'hôtel — Paul, seul, hanté par les souvenirs de son frère</div></div>
+        <div class="tl-node below"><div class="tl-dot"></div><div class="tl-label">Poitou — l'enquête révèle une vérité plus complexe</div></div>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <div class="guide-block-label"><span class="n">1</span>Étape 1 — Choix du format, du roman et de la grande question</div>
+      <p>Pour ce projet, j'ai choisi de présenter mon analyse sous la forme d'un portfolio numérique interactif plutôt que d'un document statique, parce que le roman que j'ai choisi, <em>Pièges à conviction</em> de Liliane Avram, est construit comme une enquête qu'on découvre étape par étape — j'ai voulu que la lecture de mon portfolio suive un peu le même principe. J'ai choisi ce roman précisément à cause du contraste entre Paul et Léo Lafargue : deux frères élevés par les mêmes parents, dans le même foyer, qui deviennent pourtant des adultes complètement opposés. C'est ce contraste qui m'a menée à ma grande question de vie : sommes-nous vraiment libres de nos choix, ou sommes-nous façonnés par notre passé et notre entourage ? J'ai gardé cette question ouverte tout au long du portfolio parce que le roman lui-même refuse d'y répondre de façon simple, et j'ai voulu que mon analyse respecte cette même nuance plutôt que de forcer une conclusion nette.</p>
+    </div>
+
+    <div class="guide-block">
+      <div class="guide-block-label"><span class="n">2</span>Étape 2 — Les citations du roman</div>
+      <h3>Les citations du roman</h3>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead><tr><th>Citation</th><th>Référence</th><th>Ce qu'elle prouve</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>« Élevés de la même façon par des parents aimants, dans le même environnement, nourris du même lait maternel, Paul s'était souvent interrogé sur le comportement de son aîné pour en arriver à la conclusion qu'ils n'étaient pas de la même planète »</td>
+              <td class="gt-ref">Avram, p. 15</td>
+              <td>Que Paul et Léo partagent exactement la même origine — ce qui complique une explication simple de leur différence par le seul environnement.</td>
+            </tr>
+            <tr>
+              <td>« Son frère était mort, un mauvais frère, voyou et assassin, mais frère tout de même »</td>
+              <td class="gt-ref">Avram, p. 37</td>
+              <td>Que le lien fraternel persiste malgré tout, ce qui nuance l'idée que Paul et Léo seraient devenus des adultes totalement opposés sans aucun lien restant entre eux.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>Passages utilisés en paraphrase</h3>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead><tr><th>Passage</th><th>Chapitre</th><th>Section</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Paul devient professeur d'histoire, père de famille stable et respecté ; Léo devient un criminel violent, sans remords apparent.</td>
+              <td class="gt-ref">Portraits des deux frères adultes</td>
+              <td class="gt-num">Section 2</td>
+            </tr>
+            <tr>
+              <td>Léo rabaisse Paul dès l'enfance et laisse sa jalousie et sa colère prendre le dessus, année après année.</td>
+              <td class="gt-ref">Enfance et rivalité fraternelle</td>
+              <td class="gt-num">Section 2</td>
+            </tr>
+            <tr>
+              <td>Paul refuse de laisser la cruauté de Léo définir qui il devient et continue d'essayer de se rapprocher de lui.</td>
+              <td class="gt-ref">Choix de Paul face à Léo</td>
+              <td class="gt-num">Section 2</td>
+            </tr>
+            <tr>
+              <td>Le narrateur omniscient suit Marnier dans son enquête au Poitou tout en donnant accès, presque simultanément, aux pensées intimes de Paul.</td>
+              <td class="gt-ref">Enquête de Marnier</td>
+              <td class="gt-num">Section 3</td>
+            </tr>
+            <tr>
+              <td>Paul, seul dans sa chambre d'hôtel, hanté par les souvenirs de son frère.</td>
+              <td class="gt-ref">Paul à l'hôtel</td>
+              <td class="gt-num">Section 3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="guide-block">
+      <h3>Mes sources externes</h3>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead><tr><th>Source</th><th>Ce qu'elle apporte</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Honeycutt, <em>The Palgrave Encyclopedia of Theoretical and Philosophical Psychology</em>, 2026</td>
+              <td>Le cadre théorique du débat nature-culture : le rejet, dans la recherche actuelle, de l'idée qu'un seul facteur — génétique ou environnemental — puisse expliquer un trait psychologique à lui seul.</td>
+            </tr>
+            <tr>
+              <td>McAdams et al., <em>Journal of Child Psychology and Psychiatry</em>, 2023</td>
+              <td>Une preuve empirique chiffrée : les effets génétiques indirects des parents expliquent 14 % de la variance des symptômes dépressifs chez les enfants de 8 ans, contre 19 % pour les effets génétiques directs — donnée génomique qui mesure l'entremêlement gène/environnement.</td>
+            </tr>
+            <tr>
+              <td>Harris, <em>Northwestern Now</em>, 2024</td>
+              <td>Une nuance individuelle : dans une étude menée auprès de plus de 11 800 jeunes, la sensibilité à l'environnement varie d'une personne à l'autre selon la structure du cerveau, notamment la taille de l'hippocampe gauche.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <a href="#hero" class="guide-return">Retour au début ↑</a>
+  </div>
+</section>
 
 <script>
 (function(){
@@ -1035,7 +1400,6 @@
     }
 
     /* ---------- reading book: ONE fixed book, one spread visible at a time, real page-curl turn ---------- */
-    console.log('DIAG: reading-book init start');
     var rbTrack = document.getElementById('rbTrack');
     var rbLeft = document.getElementById('rbLeft');
     var rbRightUnder = document.getElementById('rbRightUnder');
@@ -1075,15 +1439,23 @@
           var cur = queue.shift();
           probe.appendChild(cur);
           cur.style.transform = 'none';
+          var kids = Array.prototype.slice.call(cur.children);
+          var stickyCount = 0;
+          if(kids[0] && kids[0].classList.contains('rb-head')) stickyCount = 1;
+          if(kids[1] && kids[1].tagName === 'H2') stickyCount = 2;
+          /* a fragment with only a running head and no real content would render as a
+             blank page — drop it instead, unless it's the original leaf itself (in which
+             case there was never any content to paginate in the first place). Checked
+             before the "does it fit" test since an empty fragment always trivially fits. */
+          if(kids.length <= stickyCount && cur !== leaf){
+            probe.removeChild(cur);
+            continue;
+          }
           if(cur.scrollHeight <= pageH + 1){
             probe.removeChild(cur);
             out.push(cur);
             continue;
           }
-          var kids = Array.prototype.slice.call(cur.children);
-          var stickyCount = 0;
-          if(kids[0] && kids[0].classList.contains('rb-head')) stickyCount = 1;
-          if(kids[1] && kids[1].tagName === 'H2') stickyCount = 2;
           if(kids.length <= stickyCount){
             probe.removeChild(cur);
             out.push(cur);
@@ -1127,9 +1499,7 @@
     var rbSectionSpreadIndex = {};
     if(rbTrack && rbSource){
       var rbRawLeaves = Array.prototype.slice.call(rbSource.querySelectorAll(':scope > .rb-leaf'));
-      console.log('DIAG: pagination start, raw leaves =', rbRawLeaves.length);
       var rbLeaves = rbPaginate(rbRawLeaves);
-      console.log('DIAG: pagination done, leaves =', rbLeaves.length);
       for(var rbi=0; rbi<rbLeaves.length; rbi+=rbPairStep){
         rbSpreads.push({left: rbLeaves[rbi], right: rbPairStep === 2 ? (rbLeaves[rbi+1] || null) : null});
       }
@@ -1147,7 +1517,6 @@
     }
     var rbTotal = rbSpreads.length;
     var rbLastIndex = -1, rbLastProgress = -1;
-    console.log('DIAG: spreads built, total =', rbTotal);
 
     function rbFitContent(container, leaf){
       if(!leaf || leaf.classList.contains('rb-cover-leaf') || leaf.classList.contains('rb-closing-leaf')) return;
@@ -1161,20 +1530,87 @@
     }
 
     var rbOpenLeaves = [];
+    function rbSetCardState(btn, open){
+      btn.setAttribute('aria-pressed', open ? 'true' : 'false');
+      var inner = btn.querySelector('.flip-inner');
+      if(inner) inner.style.transform = open ? 'rotateY(180deg)' : 'none';
+    }
     function rbSetFlipCards(leaf, open){
       if(!leaf) return;
       var btns = leaf.querySelectorAll('.flip-card button');
       btns.forEach(function(btn, i){
         var isOpen = btn.getAttribute('aria-pressed') === 'true';
         if(open === isOpen) return;
-        var delay = open ? 500 + i * 350 : i * 150;
-        setTimeout(function(){
-          btn.setAttribute('aria-pressed', open ? 'true' : 'false');
-          var inner = btn.querySelector('.flip-inner');
-          if(inner) inner.style.transform = open ? 'rotateY(180deg)' : 'none';
-        }, delay);
+        var delay = i * 80;
+        setTimeout(function(){ rbSetCardState(btn, open); }, delay);
       });
     }
+    document.addEventListener('click', function(e){
+      var btn = e.target.closest && e.target.closest('.flip-card button');
+      if(!btn) return;
+      rbSetCardState(btn, btn.getAttribute('aria-pressed') !== 'true');
+    });
+
+    /* ---------- scroll gate: hold forward progress on pages with flip/reveal
+       cards until the reveal has actually played, so a fast scroll can't skip
+       past them unseen. Backward scroll is never blocked. ---------- */
+    var rbGateCleared = new WeakSet();
+    var rbGateLeaf = null;
+    var rbGateTimer = null;
+    function rbNarratorBlocksCleared(leaf){
+      var blocks = leaf.querySelectorAll('.narrator-block');
+      for(var i=0;i<blocks.length;i++){
+        if(blocks[i].getAttribute('aria-expanded') !== 'true') return false;
+      }
+      return true;
+    }
+    function rbReleaseGate(leaf){
+      rbGateCleared.add(leaf);
+      if(rbGateLeaf === leaf) rbGateLeaf = null;
+    }
+    function rbEngageGate(leaf){
+      if(rbGateTimer){ clearTimeout(rbGateTimer); rbGateTimer = null; }
+      if(!leaf || rbGateCleared.has(leaf)){ rbGateLeaf = null; return; }
+      rbGateLeaf = leaf;
+      var flipCards = leaf.querySelectorAll('.flip-card');
+      var hasNarrator = leaf.querySelector('.narrator-block');
+      if(flipCards.length && !hasNarrator){
+        var revealMs = flipCards.length * 80 + 1400;
+        rbGateTimer = setTimeout(function(){ rbReleaseGate(leaf); }, revealMs);
+      } else if(hasNarrator && rbNarratorBlocksCleared(leaf)){
+        rbGateLeaf = null;
+      }
+    }
+    function rbNarratorBlockChecked(){
+      if(rbGateLeaf && rbNarratorBlocksCleared(rbGateLeaf)) rbReleaseGate(rbGateLeaf);
+    }
+    function rbGateBlocksForward(){
+      if(!rbGateLeaf) return false;
+      if(rbGateCleared.has(rbGateLeaf)){ rbGateLeaf = null; return false; }
+      return true;
+    }
+    document.addEventListener('click', function(e){
+      var btn = e.target.closest && e.target.closest('.narrator-block');
+      if(!btn) return;
+      btn.setAttribute('aria-expanded', btn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+      rbNarratorBlockChecked();
+    });
+    document.addEventListener('wheel', function(e){
+      if(rbGateBlocksForward() && e.deltaY > 0) e.preventDefault();
+    }, {passive:false});
+    var rbTouchStartY = null;
+    document.addEventListener('touchstart', function(e){
+      rbTouchStartY = e.touches && e.touches.length ? e.touches[0].clientY : null;
+    }, {passive:true});
+    document.addEventListener('touchmove', function(e){
+      if(rbTouchStartY === null || !e.touches || !e.touches.length) return;
+      var movingForward = e.touches[0].clientY < rbTouchStartY;
+      if(rbGateBlocksForward() && movingForward) e.preventDefault();
+    }, {passive:false});
+    document.addEventListener('keydown', function(e){
+      var forwardKeys = ['ArrowDown', 'PageDown', ' '];
+      if(forwardKeys.indexOf(e.key) !== -1 && rbGateBlocksForward()) e.preventDefault();
+    });
 
     var rbNavChapter = document.getElementById('navChapter');
     function rbUpdateNavChapter(leaf){
@@ -1191,10 +1627,8 @@
       var el = document.createElement('div');
       el.className = 'rb-cover-inner rb-closing-cover';
       el.innerHTML =
-        '<div class="cover-eyebrow">Roman policier</div>' +
-        '<div class="cover-title">Pièges à<br>conviction</div>' +
-        '<div class="cover-author">Liliane Avram</div>' +
-        '<div class="cc-label">Dossier clos</div>' +
+        '<svg class="icon-puzzle cc-icon" aria-hidden="true"><use href="#puzzle"/></svg>' +
+        '<p class="cc-thanks">Merci, Madame Marzilli, pour tout ce que vous avez fait pour la classe cet été. Chaque matin, vous étiez là pour nous enseigner, donner les devoirs, et corriger le travail de tous les élèves. Merci pour votre patience et votre travail pendant tout le cours.</p>' +
         '<a href="#hero" class="rb-return-link" id="closeCase">Retour au début ↑</a>';
       el.querySelector('#closeCase').addEventListener('click', function(e){
         e.preventDefault();
@@ -1215,7 +1649,8 @@
         else if(next && next.left){ rbTurnBack.appendChild(next.left); rbFitContent(rbTurnBack, next.left); }
       } else {
         if(cur.left){ rbLeft.appendChild(cur.left); rbFitContent(rbLeft, cur.left); }
-        if(next && next.right){ rbRightUnder.appendChild(next.right); rbFitContent(rbRightUnder, next.right); }
+        rbRightUnder.style.visibility = isLast ? 'hidden' : 'visible';
+        if(!isLast && next && next.right){ rbRightUnder.appendChild(next.right); rbFitContent(rbRightUnder, next.right); }
         if(cur.right){ rbTurnFront.appendChild(cur.right); rbFitContent(rbTurnFront, cur.right); }
         if(isLast){ rbTurnBack.appendChild(rbGetClosingCover()); }
         else if(next && next.left){ rbTurnBack.appendChild(next.left); rbFitContent(rbTurnBack, next.left); }
@@ -1229,6 +1664,9 @@
         if(rbOpenLeaves.indexOf(leaf) === -1) rbSetFlipCards(leaf, true);
       });
       rbOpenLeaves = newPrimary;
+
+      var gateLeaf = newPrimary.filter(function(l){ return l.querySelector && l.querySelector('.flip-card, .narrator-block'); })[0];
+      rbEngageGate(gateLeaf || null);
 
       rbUpdateNavChapter(cur.left || cur.right);
     }
@@ -1264,6 +1702,7 @@
         var coverOpen = coverP >= 0.999;
         rbClosedCover.style.visibility = coverOpen ? 'hidden' : 'visible';
         rbClosedCover.style.pointerEvents = coverOpen ? 'none' : 'auto';
+        if(rbLeft) rbLeft.style.visibility = coverOpen ? 'visible' : 'hidden';
       }
 
       if(spreadIndex !== rbLastIndex){
@@ -1307,8 +1746,6 @@
       });
     }
 
-    console.log('DIAG: reached animation setup, reduced =', reduced);
-
     if(reduced){
       drawBackground(0, pageScrollFraction());
       updateRibbon(pageScrollFraction());
@@ -1320,11 +1757,9 @@
     var currentDocScroll = 0;
     var lastActiveTime = performance.now();
     var settled = false;
-    var rbDiagFirstFrame = true;
 
     function frame(now){
       requestAnimationFrame(frame);
-      if(rbDiagFirstFrame){ rbDiagFirstFrame = false; console.log('DIAG: first animation frame ran'); }
       var deltaTime = Math.min(0.1, (now-lastTime)/1000);
       lastTime = now;
       var time = now/1000;
@@ -1382,13 +1817,6 @@
       btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
       var inner = btn.querySelector('.flip-inner');
       if(inner) inner.style.transform = pressed ? 'none' : 'rotateY(180deg)';
-    });
-  });
-
-  /* ---------- narrator diagram toggle ---------- */
-  document.querySelectorAll('.narrator-block').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      btn.setAttribute('aria-expanded', btn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
     });
   });
 
